@@ -1,0 +1,181 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Weather App</title>
+</head>
+<body>
+  <input type="text" id="get" placeholder="Enter country" />
+  <button id="submit-btn">Get Weather</button>
+
+  <div id="output"></div>
+
+  <script>
+    document.getElementById("submit-btn").addEventListener("click", async () => {
+      const country = document.getElementById("get").value.trim();
+
+      if (!country) return alert("Enter a country!");
+
+      const response = await fetch("/weather", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ country })
+      });
+
+      const data = await response.json();
+
+      if (data.error) {
+        document.getElementById("output").innerText = data.error;
+      } else {
+        document.getElementById("output").innerText = 
+          `Temperature: ${data.temp_c}°C / ${data.temp_f}°F`;
+      }
+    });
+  </script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Weather App</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #cce5ff, #99ccff);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #333;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 35px;
+      border-radius: 16px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 340px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #004080;
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      font-size: 15px;
+      border: 1.5px solid #66a3ff;
+      border-radius: 8px;
+      outline: none;
+      margin-bottom: 15px;
+      background: #f9f9f9;
+      color: #333;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    input::placeholder {
+      color: #888;
+    }
+
+    input:focus {
+      border-color: #3385ff;
+      background: #fff;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      background: #3385ff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #1a75ff;
+    }
+
+    #output {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #004080;
+    }
+
+    footer,p {
+      text-align: center;
+      font-size: 14px;
+      color: #004080;
+      margin-top: 10px;
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌤 Weather App</h1>
+    <input type="text" id="get" placeholder="Enter country" />
+    <br />
+    <button id="submit-btn">Check Weather</button>
+    <div id="output"></div>
+  </div>
+
+  <p id="dd">
+
+  </p>
+
+    <footer>
+    &copy; 2025 Weather App. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("submit-btn").addEventListener("click", async () => {
+      const country = document.getElementById("get").value.trim();
+      if (!country) return alert("Enter a country!");
+
+      const response = await fetch("/weather", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ country })
+      });
+
+      const data = await response.json();
+      const output = document.getElementById("output");
+
+      if (data.error) {
+        output.innerText = data.error;
+      } else {
+        output.innerText = `🌡 ${data.temp_c}°C / ${data.temp_f}°F`;
+      }
+    });
+
+  
+    function updateFooter() {
+      const dd = document.getElementById("dd");
+      const now = new Date();
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      const dateStr = now.toLocaleDateString(undefined, options);
+      const timeStr = now.toLocaleTimeString();
+      dd.innerText = ` ${dateStr}, Current Time: ${timeStr}`;
+    }
+
+
+    setInterval(updateFooter, 1000);
+    updateFooter(); 
+  </script>
+</body>
+</html>
